@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Nuestra Historia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="console" aria-label="Consola retro">
+    <!-- Barra superior -->
+    <header id="top-bar">
+      <div class="brand-wrap">
+        <span class="power-led" aria-hidden="true"></span>
+        <span id="game-title">NUESTRA HISTORIA</span>
+      </div>
+      <div class="top-right">
+        <span id="progress-badge" title="Puntos visitados">0/12</span>
+        <button id="btn-map" type="button" aria-label="Ver lista de momentos">Mapa</button>
+        <button id="btn-sound" type="button" aria-label="Activar o desactivar sonido">♪</button>
+      </div>
+    </header>
+
+    <!-- Pantalla del juego -->
+    <section id="screen-frame">
+      <canvas id="gameCanvas" width="320" height="208"></canvas>
+
+      <div id="start-overlay">
+        <div class="title-card">
+          <p class="eyebrow">NAVIDAD · 1ER ANIVERSARIO</p>
+          <h1 id="overlay-title">NUESTRA HISTORIA</h1>
+          <p class="subtitle">Un paseo desde el 23 de septiembre hasta hoy</p>
+          <button id="btn-start" type="button">EMPEZAR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra fina de recorrido -->
+    <div id="route-bar" aria-hidden="true">
+      <span id="route-season">SEP – OCT</span>
+      <div class="route-track">
+        <div id="route-fill"></div>
+      </div>
+      <span id="route-end">02/01</span>
+    </div>
+
+    <!-- Cuadro de diálogo -->
+    <section id="dialog-box" role="button" tabindex="0" aria-live="polite" title="Pulsa para continuar">
+      <span id="dialog-speaker"></span>
+      <p id="dialog-text">Camina hacia la derecha con la cruceta y pulsa A en cada momento.</p>
+      <span id="dialog-hint">→</span>
+    </section>
+
+    <!-- Controles táctiles -->
+    <section id="controls" aria-label="Controles">
+      <div class="dpad">
+        <button id="btn-up" class="dbtn d-up" type="button" aria-label="Arriba">▲</button>
+        <button id="btn-left" class="dbtn d-left" type="button" aria-label="Izquierda">◀</button>
+        <div class="d-center"></div>
+        <button id="btn-right" class="dbtn d-right" type="button" aria-label="Derecha">▶</button>
+        <button id="btn-down" class="dbtn d-down" type="button" aria-label="Abajo">▼</button>
+      </div>
+
+      <div class="speaker-grill" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="action-buttons">
+        <button id="btn-b" class="round-btn btn-b" type="button" aria-label="Botón B (Cerrar)">B</button>
+        <button id="btn-a" class="round-btn btn-a" type="button" aria-label="Botón A (Abrir)">A</button>
+      </div>
+    </section>
+
+  
+  </main>
+
+  <!-- Modal de fotos (soporta 1 o varias fotos en cada parada) -->
+  <div id="media-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="media-card">
+      <div class="media-frame">
+        <img id="media-img" src="" alt="Recuerdo" class="hidden" />
+        <div id="media-fallback" class="hidden">
+          <p>Foto pendiente de añadir</p>
+          <code id="media-fallback-path">img/foto.jpg</code>
+        </div>
+      </div>
+
+      <div id="media-nav" class="media-nav hidden">
+        <button id="btn-prev-media" type="button" aria-label="Anterior">‹</button>
+        <span id="media-counter">1 / 1</span>
+        <button id="btn-next-media" type="button" aria-label="Siguiente">›</button>
+      </div>
+
+      <div class="media-meta">
+        <h2 id="media-title"></h2>
+        <span id="media-date"></span>
+      </div>
+      <p id="media-caption"></p>
+      <button id="btn-close-media" type="button" class="pixel-btn">Cerrar [A]</button>
+    </div>
+  </div>
+
+  <!-- Modal de mapa / salto rápido a cualquier momento -->
+  <div id="map-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="map-card">
+      <div class="map-header">
+        <h2>Recorrido</h2>
+        <button id="btn-close-map" type="button" class="close-x" aria-label="Cerrar mapa">✕</button>
+      </div>
+      <div id="map-list" class="map-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal final (Navidad y 2 de enero) -->
+  <div id="ending-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="ending-card">
+      <p class="ending-kicker">RECORRIDO COMPLETADO</p>
+      <h2 id="ending-heading">Feliz Navidad y Feliz Aniversario</h2>
+      <p id="ending-days" class="days-pill"></p>
+      <div id="ending-letter" class="ending-letter"></div>
+      <div class="plan-box">
+        <span class="plan-label">REGALO</span>
+        <p id="ending-plan"></p>
+      </div>
+      <div class="ending-actions">
+        <button id="btn-keep-walking" type="button" class="pixel-btn">Seguir paseando</button>
+        <button id="btn-replay" type="button" class="pixel-btn secondary">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
